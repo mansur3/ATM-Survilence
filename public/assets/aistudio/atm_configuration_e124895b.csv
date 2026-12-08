@@ -1,0 +1,7 @@
+atm_id,city,locality,location_type,operating_hours,risk_tier,camera_count,camera_resolution,guard_on_site_flag
+ATM-KOL-001,Kolkata,Park Street,Branch lobby,24x7,High,2,1080p,1
+ATM-KOL-002,Kolkata,Salt Lake Sector V,Standalone kiosk,24x7,High,2,1080p,1
+ATM-DEL-003,Delhi,Connaught Place,Mall,10:00-22:00,Medium,1,720p,0
+ATM-MUM-004,Mumbai,Andheri East,Standalone kiosk,24x7,High,2,1080p,1
+ATM-BLR-005,Bengaluru,Indiranagar,Branch lobby,06:00-23:00,Low,2,1080p,0
+ATM-PUN-006,Pune,Hinjewadi,Petrol station,24x7,Medium,1,720p,1

@@ -1,0 +1,27 @@
+column,type,description
+event_id,string,Unique event identifier
+timestamp,datetime,"Event start time (local, 2026-11-01 to 2026-11-30)"
+atm_id,string,Foreign key to atm_configuration.csv
+camera_id,string,Camera that generated the event
+event_type,category,"One of 10 labelled scenarios (normal_transaction, loitering, crowd_gathering, possible_fall_distress, vandalism_attempt, after_hours_presence, camera_obstruction, unattended_object, tailgating_candidate, camera_health_issue)"
+duration_sec,int,Duration of the detected condition in seconds
+people_count,int,People visible in the zone
+model_confidence,float 0-1,Simulated detector confidence
+frame_brightness,float 0-1,Mean normalised frame brightness; very low suggests obstruction
+motion_score,float 0-1,Normalised frame-to-frame motion; near zero for frozen or blocked feeds
+camera_status,category,"online, degraded_fps, offline, high_latency, lens_blur"
+severity_ground_truth,category,"Target label: None, Low, Medium, High, Critical"
+alert_raised,0/1,Whether the system generated an alert
+operator_decision,category,"confirmed_incident, false_positive, not_reviewed"
+response_time_sec,int,Seconds from alert to operator action (blank if no alert)
+
+# atm_configuration.csv columns
+atm_id,string,Unique ATM identifier
+city,string,City
+locality,string,Neighbourhood
+location_type,category,"Branch lobby, Standalone kiosk, Mall, Petrol station"
+operating_hours,string,"Access hours, or 24x7"
+risk_tier,category,"Low, Medium, High (business-assigned)"
+camera_count,int,Cameras installed
+camera_resolution,string,720p or 1080p
+guard_on_site_flag,0/1,1 if a guard is on site
